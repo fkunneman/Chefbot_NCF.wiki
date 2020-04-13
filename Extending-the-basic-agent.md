@@ -68,7 +68,7 @@ When extending the agent, you will typically start by thinking of common convers
 
 As a first step towards implementing the possibility to switch between recipes, we will think about the conversational patterns by which this may be done. The most basic one is the following:
 
-1 U: REQUEST   
+1 U: REQUEST RECIPE SWITCH   
 2 A: GRANT  
 3 A: CONFIRM RECIPE  
 
@@ -96,10 +96,31 @@ This pattern could also end with a disconfirm:
 2 A: So you would like to quit the current recipe and start with the tomato soup with vermicelli recipe?  
 3 U: No, please continue with the current recipe.  
 
-Another pattern would occur when the user wants to hear about another recipe, but does not know which options there are, or at least does not mention a particular recipe. To keep things simple, we will stick to these patterns for now.
+These patterns could be extended with several more. For example, another pattern would occur when the user wants to hear about another recipe, but does not know which options there are, or at least does not mention a particular recipe. Patterns should therefore be worked out where the agent asks the user to specify the preferred recipe, and then the user might ask the agent to give some options. For now, to keep things simple, we will stick to the three patterns. 
 
 After sketching the conversational patterns, we have a general image of the user and agent moves that need to be implemented:
 
+* REQUEST RECIPE SWITCH (USER)
+* CONFIRM PARAPHRASE REQUEST (USER)
+* GRANT RECIPE SWITCH (AGENT)
+* PARAPHRASE REQUEST (AGENT)
+
+We have two user intents and two agent moves that need to added to the system. Let's start with the user intents. These intents need to be implemented in Google Dialogflow. We will add two intents to the agent in Dialogflow, by training it with several examples. Make sure the examples reflect the diversity in which such intents might be uttered by the user. For more information on adding and training an intent in DialogFlow, check https://cloud.google.com/dialogflow/docs/intents-training-phrases.
+
+Adding an agent move requires editing multiple locations:
+- The move set
+- The information state tracker
+- The Natural Language Generation
+- The response file
+
+We will start with the move set (currently part of the infostate_tracker.py file). Each move is modelled as a class, and has the same components:
+
+* a name (by convention written in lowercase and without spaces)
+* prior moves - the moves (user intents or agent moves) that could precede the current move
+* context - the context that is casted along with the move; this will help Google Dialogflow to better recognize intents. Make sure the context you give here is added to the user intents that likely follow this agent move
+* suggestions - the suggested user moves that might follow this agent move; again this links to what will be displayed in Google Dialogflow
+* preconditions - the conditions according to which this move should be performed by the agent. The most basic precondition is that one of the possible prior moves has been conducted, but this may be appended with other conditions. For example, an agent may only explain the quantity of a recipe step, if it actually has knowledge of this quantity. 
+* effects - the effects that the move will have on the information state. Each move will always have the effect that 
 
 
 
@@ -107,6 +128,12 @@ After sketching the conversational patterns, we have a general image of the user
 
 The context is that the agent is explaining a certain recipe. The user should be able to switch at any point in time; it may be right at the beginning when the user comes back at his/her decision, or (s)he may be may be checking out the recipe and find that it is too difficult or not particularly useful.   
    
+
+
+That's it: your agent should now be able to cope with the most basic conversational patterns of switching to another recipe. Adding such a pattern might be quite laborious, but it is a worthwhile investment: once the pattern is added and is working properly, it will cope with each recipe and might even be used in another instructional context. 
+
+
+
 
 
 
