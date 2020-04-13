@@ -38,7 +38,7 @@ Larsson, S. (2000). From manual text to instructional dialogue: an information s
 
 Traum, D. R., & Larsson, S. (2003). The information state approach to dialogue management. In Current and new directions in discourse and dialogue (pp. 325-353). Springer, Dordrecht.
 
-## Conversational activity patterns
+### Conversational activity patterns
 
 Conversational activity patterns are a way to streamline the design of a dialog agent. In theory, conversations may take any direction, but luckily for conversation design there are common patterns that are often followed in a conversation. For example, when someone is asked a question, what commonly follows is an answer and subsequently this answer might be accepted or not. Such patterns may be reported as follows (U is 'user', A is 'agent'):
 
@@ -58,7 +58,7 @@ Moore, R. J. (2018). A natural conversation framework for conversational UX desi
 
 Moore, R. J., & Arar, R. (2019). Conversational UX Design: A Practitioner's Guide to the Natural Conversation Framework. Morgan & Claypool.
 
-## Practical application of information states and dialog patterns
+### Practical application of information states and dialog patterns
 
 The information state and moves that are available to the agent will need to be extended to enable novel conversational patterns. The update strategy of Chefbot_NFC is to check for each move that it knows whether its preconditions match the current information state. It is thus important to think of the proper preconditions and effects of a novel move to be added. The most basic precondition is whether the user has performed a certain conversational move in its last utterance (this move is modelled as intent in Google Dialog Flow). For example, if a user confirms that a step has been successfully conducted, the preconditions for the InstructStep move are fulfilled. In addition to user moves as a pre-condition, agent moves might be connected together. For example, the InstructStep move could also follow the 'ConfirmRecipe' move: after the agent has confirmed that it will instruct a requested recipe, it will directly start with the first step in the current configuration. 
 
