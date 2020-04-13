@@ -1,6 +1,6 @@
 # Extending the basic agent
 
-This section features a tutorial on how to add components to the basic dialog agent. As several components of the agent are interlinked, it is important to have a general understanding of how the agent operates. This tutorial starts with a short explanation of information states and conversational activity patterns; two frameworks that are central to the agents. Second, an example is given of the steps that are undertaken to add the possibility to switch between recipes.
+This section features a tutorial on how to add components to the basic dialog agent. As several components of the agent are interlinked, it is important to have a general understanding of how the agent operates. This tutorial starts with an explanation of information states and conversational activity patterns; two frameworks that are central to the agents. Second, an example is given of the steps that are undertaken to add the possibility to switch between recipes.
 
 ## The agent framework
 
@@ -50,7 +50,7 @@ Conversational activity patterns are a way to streamline the design of a dialog 
 2 A: At 220 degrees celcius.  
 3 U: Right, thanks!  
 
-Of course, the agent might not know the answer, in which case the agent should inform that it could not give an answer. Also, the agent might need more information to answer the question, and asks a question in return. These different patterns could be documented in the way described above, with the abstract pattern and one or more examples. They may follow from intuition, theory or from actual conversations that the agent conducted. 
+Of course, the agent might not know the answer, in which case the agent should inform that it could not give an answer. Also, the agent might need more information to answer the question, and asks a question in return. These different patterns could be documented in the way described above, with the abstract pattern and one or more examples. They may be based on intuition, theory or actual conversations that the agent conducted. 
 
 For more information on conversational activities, you may read the following papers:
 
@@ -62,10 +62,50 @@ Moore, R. J., & Arar, R. (2019). Conversational UX Design: A Practitioner's Guid
 
 The information state and moves that are available to the agent will need to be extended to enable novel conversational patterns. The update strategy of Chefbot_NFC is to check for each move that it knows whether its preconditions match the current information state. It is thus important to think of the proper preconditions and effects of a novel move to be added. The most basic precondition is whether the user has performed a certain conversational move in its last utterance (this move is modelled as intent in Google Dialog Flow). For example, if a user confirms that a step has been successfully conducted, the preconditions for the InstructStep move are fulfilled. In addition to user moves as a pre-condition, agent moves might be connected together. For example, the InstructStep move could also follow the 'ConfirmRecipe' move: after the agent has confirmed that it will instruct a requested recipe, it will directly start with the first step in the current configuration. 
 
-When extending agent, you will typically start by thinking of common conversational activity patterns, which brings forward the agent moves that need to be added and how they should be modelled. The patterns will show which user or agent moves will precede the given moves, which will be the preconditions of the move. 
+When extending the agent, you will typically start by thinking of common conversational activity patterns, which brings forward the agent moves that need to be added and how they should be modelled. The patterns will show which user or agent moves will precede the given moves, which will be the preconditions of the move. 
 
 ## Example: switching between recipes
 
+As a first step towards implementing the possibility to switch between recipes, we will think about the conversational patterns by which this may be done. The most basic one is the following:
+
+1 U: REQUEST 
+2 A: GRANT
+3 A: CONFIRM RECIPE
+
+1 U: Could you walk me through the recipe on pancakes?
+2 A: Sure I can!
+3 A: Pancakes it is. To start check if you have all the ingredients...
+
+Of course, switching to another recipe is rather a big change in the conversation. The agent should hence be certain that the user really intents to make the switch. The following pattern might therefore be more fitting:
+
+1 U: REQUEST RECIPE SWITCH
+2 A: PARAPHRASE REQUEST
+3 U: CONFIRM
+
+1 U: Could you walk me through the recipe on tomato soup instead?
+2 A: So you would like to quit the current recipe and start with the tomato soup with vermicelli recipe?
+3 U: Yes, please!
+
+This pattern could also end with a disconfirm:
+
+1 U: REQUEST RECIPE SWITCH
+2 A: PARAPHRASE REQUEST
+3 U: CONFIRM
+
+1 U: Hey, this recipe reminds me of this tomato soup recipe!
+2 A: So you would like to quit the current recipe and start with the tomato soup with vermicelli recipe?
+3 U: No, please continue with the current recipe.
+
+Another pattern would occur when the user wants to hear about another recipe, but does not know which options there are, or at least does not mention a particular recipe. To keep things simple, we will stick to these patterns for now.
+
+After sketching the conversational patterns, we have a general image of the user and agent moves that need to be implemented:
+
+
+
+
+
+
+The context is that the agent is explaining a certain recipe. The user should be able to switch at any point in time; it may be right at the beginning when the user comes back at his/her decision, or (s)he may be may be checking out the recipe and find that it is too difficult or not particularly useful.   
    
 
 
