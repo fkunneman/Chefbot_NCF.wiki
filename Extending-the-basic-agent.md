@@ -68,19 +68,19 @@ When extending the agent, you will typically start by thinking of common convers
 
 As a first step towards implementing the possibility to switch between recipes, we will think about the conversational patterns by which this may be done. The most basic one is the following:
 
-1 U: REQUEST 
-2 A: GRANT
-3 A: CONFIRM RECIPE
+1 U: REQUEST   
+2 A: GRANT  
+3 A: CONFIRM RECIPE  
 
-1 U: Could you walk me through the recipe on pancakes?
-2 A: Sure I can!
-3 A: Pancakes it is. To start check if you have all the ingredients...
+1 U: Could you walk me through the recipe on pancakes?  
+2 A: Sure I can!  
+3 A: Pancakes it is. To start check if you have all the ingredients...  
 
 Of course, switching to another recipe is rather a big change in the conversation. The agent should hence be certain that the user really intents to make the switch. The following pattern might therefore be more fitting:
 
-1 U: REQUEST RECIPE SWITCH
-2 A: PARAPHRASE REQUEST
-3 U: CONFIRM
+1 U: REQUEST RECIPE SWITCH  
+2 A: PARAPHRASE REQUEST  
+3 U: CONFIRM  
 
 1 U: Could you walk me through the recipe on tomato soup instead?
 2 A: So you would like to quit the current recipe and start with the tomato soup with vermicelli recipe?
@@ -88,13 +88,13 @@ Of course, switching to another recipe is rather a big change in the conversatio
 
 This pattern could also end with a disconfirm:
 
-1 U: REQUEST RECIPE SWITCH
-2 A: PARAPHRASE REQUEST
-3 U: CONFIRM
+1 U: REQUEST RECIPE SWITCH  
+2 A: PARAPHRASE REQUEST  
+3 U: CONFIRM  
 
-1 U: Hey, this recipe reminds me of this tomato soup recipe!
-2 A: So you would like to quit the current recipe and start with the tomato soup with vermicelli recipe?
-3 U: No, please continue with the current recipe.
+1 U: Hey, this recipe reminds me of this tomato soup recipe!  
+2 A: So you would like to quit the current recipe and start with the tomato soup with vermicelli recipe?  
+3 U: No, please continue with the current recipe.  
 
 Another pattern would occur when the user wants to hear about another recipe, but does not know which options there are, or at least does not mention a particular recipe. To keep things simple, we will stick to these patterns for now.
 
