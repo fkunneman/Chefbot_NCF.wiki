@@ -42,13 +42,13 @@ Traum, D. R., & Larsson, S. (2003). The information state approach to dialogue m
 
 Conversational activity patterns are a way to streamline the design of a dialog agent. In theory, conversations may take any direction, but luckily for conversation design there are common patterns that are often followed in a conversation. For example, when someone is asked a question, what commonly follows is an answer and subsequently this answer might be accepted or not. Such patterns may be reported as follows (U is 'user', A is 'agent'):
 
-1 U: INQUIRY
-2 A: ANSWER
-3 U: SEQUENCE CLOSER
-
-1 U: At what temperature should my oven be set, again?
-2 A: At 220 degrees celcius.
-3 U: Right, thanks!
+1 U: INQUIRY  
+2 A: ANSWER  
+3 U: SEQUENCE CLOSER  
+  
+1 U: At what temperature should my oven be set, again?  
+2 A: At 220 degrees celcius.  
+3 U: Right, thanks!  
 
 Of course, the agent might not know the answer, in which case the agent should inform that it could not give an answer. Also, the agent might need more information to answer the question, and asks a question in return. These different patterns could be documented in the way described above, with the abstract pattern and one or more examples. They may follow from intuition, theory or from actual conversations that the agent conducted. 
 
