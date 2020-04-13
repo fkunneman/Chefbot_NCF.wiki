@@ -82,9 +82,9 @@ Of course, switching to another recipe is rather a big change in the conversatio
 2 A: PARAPHRASE REQUEST  
 3 U: CONFIRM  
 
-1 U: Could you walk me through the recipe on tomato soup instead?
-2 A: So you would like to quit the current recipe and start with the tomato soup with vermicelli recipe?
-3 U: Yes, please!
+1 U: Could you walk me through the recipe on tomato soup instead?  
+2 A: So you would like to quit the current recipe and start with the tomato soup with vermicelli recipe?  
+3 U: Yes, please!  
 
 This pattern could also end with a disconfirm:
 
