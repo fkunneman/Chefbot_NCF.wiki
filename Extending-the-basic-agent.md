@@ -1,6 +1,6 @@
 # Extending the basic agent
 
-This section features a tutorial on how to add components to the basic dialog agent. As several components of the agent are interlinked, it is important to have a general understanding of how the agent operates. This tutorial starts with a short explanation of information states and dialog patterns; two frameworks that are central to the agents. Second, an example is given of the steps that are undertaken to add the possibility to switch between recipes.
+This section features a tutorial on how to add components to the basic dialog agent. As several components of the agent are interlinked, it is important to have a general understanding of how the agent operates. This tutorial starts with a short explanation of information states and conversational activity patterns; two frameworks that are central to the agents. Second, an example is given of the steps that are undertaken to add the possibility to switch between recipes.
 
 ## The agent framework
 
@@ -30,8 +30,6 @@ An information state can consist of different elements. For Chefbot_NCF, the inf
   * suggestions - the active suggestions for a subsequent user utterance
   * ls - the last speaker in the conversation
 
-For extending the agent, it is important to understand that it may require specifying novel moves with their own preconditions and effects that link to the elements in the information state. The update strategy of Chefbot_NFC is to check for each move that it knows whether its preconditions match the current information state. The most basic precondition is the occurrance of a move of the user (an intent as modelled in Google Dialog Flow): if a user confirms that a step has been successfully conducted, the preconditions for the InstructStep move are fulfilled. In addition to user moves as a pre-condition, agent moves might also be connected together. For example, the InstructStep move could also follow the 'ConfirmRecipe' move: after the agent has confirmed that it will instruct a requested recipe, it will directly start with the first step in the current configuration. 
-
 For more information on dialog moves and information states, you are advised to check the following papers:
 
 Cooper, R., & Larsson, S. (1999). Dialogue moves and information states. In Proceedings of the third international workshop on computational semantics.
@@ -40,8 +38,33 @@ Larsson, S. (2000). From manual text to instructional dialogue: an information s
 
 Traum, D. R., & Larsson, S. (2003). The information state approach to dialogue management. In Current and new directions in discourse and dialogue (pp. 325-353). Springer, Dordrecht.
 
-## Dialog patterns
+## Conversational activity patterns
 
+Conversational activity patterns are a way to streamline the design of a dialog agent. In theory, conversations may take any direction, but luckily for conversation design there are common patterns that are often followed in a conversation. For example, when someone is asked a question, what commonly follows is an answer and subsequently this answer might be accepted or not. Such patterns may be reported as follows (U is 'user', A is 'agent'):
+
+1 U: INQUIRY
+2 A: ANSWER
+3 U: SEQUENCE CLOSER
+
+1 U: At what temperature should my oven be set, again?
+2 A: At 220 degrees celcius.
+3 U: Right, thanks!
+
+Of course, the agent might not know the answer, in which case the agent should inform that it could not give an answer. Also, the agent might need more information to answer the question, and asks a question in return. These different patterns could be documented in the way described above, with the abstract pattern and one or more examples. They may follow from intuition, theory or from actual conversations that the agent conducted. 
+
+For more information on conversational activities, you may read the following papers:
+
+Moore, R. J. (2018). A natural conversation framework for conversational UX design. In Studies in Conversational UX Design (pp. 181-204). Springer, Cham.
+
+Moore, R. J., & Arar, R. (2019). Conversational UX Design: A Practitioner's Guide to the Natural Conversation Framework. Morgan & Claypool.
+
+## practical application of information states and dialog patterns
+
+It is important to understand that it may require specifying novel moves with their own preconditions and effects that link to the elements in the information state. The update strategy of Chefbot_NFC is to check for each move that it knows whether its preconditions match the current information state. The most basic precondition is the occurrance of a move of the user (an intent as modelled in Google Dialog Flow): if a user confirms that a step has been successfully conducted, the preconditions for the InstructStep move are fulfilled. In addition to user moves as a pre-condition, agent moves might also be connected together. For example, the InstructStep move could also follow the 'ConfirmRecipe' move: after the agent has confirmed that it will instruct a requested recipe, it will directly start with the first step in the current configuration. 
+
+When extending agent, you will typically start by thinking of common conversational activity patterns, which brings forward the agent moves need to be added and the way how they should be modelled. The patterns will show which user or agent moves will precede the given moves, which will be the preconditions of the move. 
+
+## Example: switching between recipes
 
    
 
