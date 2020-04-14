@@ -105,7 +105,7 @@ After sketching the conversational patterns, we have a general image of the user
 * GRANT RECIPE SWITCH (AGENT)
 * PARAPHRASE REQUEST (AGENT)
 
-We have two user intents and two agent moves that need to added to the system. Let's start with the user intents. These intents need to be implemented in Google Dialogflow. We will add two intents to the agent in Dialogflow, by training it with several examples. Make sure the examples reflect the diversity in which such intents might be uttered by the user. For more information on adding and training an intent in DialogFlow, check https://cloud.google.com/dialogflow/docs/intents-training-phrases.
+We have two user intents and two agent moves that need to be added to the system. Let's start with the user intents. These intents need to be implemented in Google Dialogflow. We will add two intents to the agent in Dialogflow, by training it with several examples. Make sure the examples reflect the diversity in which such intents might be uttered by the user. For more information on adding and training an intent in DialogFlow, check https://cloud.google.com/dialogflow/docs/intents-training-phrases.
 
 Adding an agent move requires editing multiple locations:
 - The move set
@@ -113,7 +113,7 @@ Adding an agent move requires editing multiple locations:
 - The Natural Language Generation
 - The response file
 
-We will start with the move set (currently part of the infostate_tracker.py file). Each move is modelled as a class, and has the same components:
+We will start with the move set (currently part of the core/infostate_tracker.py file). Each move is modelled as a class, and has the same components:
 
 * a name (by convention written in lowercase and without spaces)
 * prior moves - the moves (user intents or agent moves) that could precede the current move
@@ -122,7 +122,7 @@ We will start with the move set (currently part of the infostate_tracker.py file
 * preconditions - the conditions according to which this move should be performed by the agent. The most basic precondition is that one of the possible prior moves has been conducted, but this may be appended with other conditions. For example, an agent may only explain the quantity of a recipe step, if it actually has knowledge of this quantity. 
 * effects - the effects that the move will have on the information state. Each move will always have the effect that 
 
-
+The set of move classes are stored in the 'core/standard_moves.py' script. 
 
 
 
