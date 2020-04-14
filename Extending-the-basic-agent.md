@@ -66,6 +66,8 @@ When extending the agent, you will typically start by thinking of common convers
 
 ## Example: switching between recipes
 
+### 1) Sketching conversational patterns
+ 
 As a first step towards implementing the possibility to switch between recipes, we will think about the conversational patterns by which this may be done. The most basic one is the following:
 
 1 U: REQUEST RECIPE SWITCH   
@@ -98,6 +100,8 @@ This pattern could also end with a disconfirm:
 
 These patterns could be extended with several more. For example, another pattern would occur when the user wants to hear about another recipe, but does not know which options there are, or at least does not mention a particular recipe. Patterns should therefore be worked out where the agent asks the user to specify the preferred recipe, and then the user might ask the agent to give some options. For now, to keep things simple, we will stick to the three patterns. 
 
+### 2) Implementing user intents and agent moves
+
 After sketching the conversational patterns, we have a general image of the user and agent moves that need to be implemented:
 
 * REQUEST RECIPE SWITCH (USER)
@@ -124,19 +128,26 @@ We will start with the move set (currently part of the core/infostate_tracker.py
 
 The set of move classes are stored in the 'core/standard_moves.py' file. Each move class inherits the properties of a more generic Move class, and is initialized with the first four components mentioned above (name, prior moves, context and suggestions). Start by copying any of the existing move classes in this file, and past at the bottom of the file. 
 
-We will start with composing the 'grant recipe switch' move. Use the same naming convention as for the other classes (e.g.: 'GrantRecipeSwitch'), and give the name in lowercasing in the __init__ function ('grant_recipe_switch'). The next field is a list with the possible prior moves. As we can see in our conversation patterns, we expect that the granting of a recipe switch could directly follow a user request to switch recipes, or a user confirmation that (s)he is certain about switching the recipe. Give the names of these intents, which you added in a former step of this example, as possible prior moves. We will leave the context and suggestions empty for now (empty lists).
+We will start with composing the 'grant recipe switch' move. Use the same naming convention as for the other classes (e.g.: 'GrantRecipeSwitch'), and give the name in lowercasing in the __init__ function ('grant_recipe_switch'). The next field is a list with the possible prior moves. As we can see in our conversation patterns, we expect that the granting of a recipe switch could directly follow a user request to switch recipes, or a user confirmation that (s)he is certain about switching the recipe. If you want to be on the safe side, you could leave out the user request to switch recipes altogether. Give the name(s) of the intent(s), which you added in a former step of this example, as possible prior moves. We will leave the context and suggestions empty for now (empty lists).
 
 The next function to edit is 'preconditions_met', which should return True if the preconditions of this function are met and False otherwise. By default this function will check whether any of the given prior moves occured. In the case of the grant recipe switch move, we want to add one additional precondition: the requested recipe should actually be known. You might have noticed that the preconditions_met function comes with two arguments: 'infostate' and 'knowledge'. The 'infostate' argument holds the current information state, while the 'knowledge' argument contains all the recipes that the agent knows (e.g.: the contents of the 'example_data/agent_recipes.json' file). This information could be used to check for preconditions that relate to the past or recent conversation (infostate) or to the know recipes (knowledge). In order to check whether the requested recipe is known, we can check infostate for the particular recipe that was requested, and knowledge for the availability of this recipe. 
 
 The ISU class in infostate_tracker.py has a function, called 'update', that takes care of updating the information state after each move. You are advised to check this function, or print the information state in your screen after each move, for finding the location of each information unit. In this case we are interested in the entities, which represent the recipe name. After each move they are appended to 'infostate['shared']['entities']'. Hence, we should collect the last entities in this list:
 ```
-recipe_name = infostatep['shared']['entities'][-1][0]
+recipe_name_user = infostate['shared']['entities'][-1][0]
 ```
 We assume that the user has mentioned one entity in its utterance with the name of a recipe. We should match this to the known entities. As can be seen in the recipe file ('example_data/agent_recipes.json'), all recipe's are stored as keys to the key 'Recipe'. We can hence collect all recipe names in the following way:
 ```
-recipe_names = list(knowledge['Recipe'].keys())
+recipe_names_available = list(knowledge['Recipe'].keys())
 ```
-Now, a simple ```if recipe_name in recipe_names:``` will do. 
+Now, a simple ```if recipe_name_user in recipe_names_available:``` will do. 
+
+The final function of the move to edit is 'effects', in which you will indicate what the effects of casting this move will be. Again, these relate to the information state and knowledge of the agent. By default the move is added to the conversation history of the information state. We will leave it to that. A big change that will need to be made after this move, is that the agent changes its conversation plan to the new recipe. We can leave this change to the ConfirmRecipe move which has already been implemented: the agent could indicate a change to a new recipe and directly confirm this this new recipe will be instructed (along with the update of the conversation plan). The only thing we need to then, is adding the new 'grant_recipe_switch' move to the prior_moves of the ConfirmRecipe class.
+
+The second agent move, Paraphrase request, can be implemented in the same way as the GrantRecipeSwitch move. Think of the move(s) that could precede it and if it should have additional effects.  
+
+### Formulating the agent response
+
 
 
 
