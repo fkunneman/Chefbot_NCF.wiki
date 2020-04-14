@@ -165,7 +165,7 @@ So, for the 'ParaphraseRequest' move we could add a new entry into this file wit
       'Begrijp ik goed dat je liever over een ander recept hoort?
     ]
 }
- 
+``` 
 Do the same thing for the other move, and make sure that the utterances are consistent in terms of communication style of the agent. This is where the design part of constructing an agent really comes forward. 
 
 ### 4) Composing the agent response
