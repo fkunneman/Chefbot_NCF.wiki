@@ -146,22 +146,40 @@ The final function of the move to edit is 'effects', in which you will indicate 
 
 The second agent move, Paraphrase request, can be implemented in the same way as the GrantRecipeSwitch move. Think of the move(s) that could precede it and if it should have additional effects.  
 
-### Formulating the agent response
+### 3) Formulating the agent response
 
+Now that the moves are set in place, we need to add some text for the agent to say when these moves are chosen by the dialog agent. The text that does not directly relate to a recipe can be specified in the following file: 'example_data/agent_responses.json'. The file has the following convention:
 
+* Moves are given as direct keys 
+* Different utterances can be linked to different contexts with several keys
+  * For example, the text that is uttered by the agent when introducing a new recipe step is different from regular cased (key 'regular', always used as the default) when it is the fist step (key 'first') and the last step (key 'last').
+* Utterances are specified in a list, in order to incorporate some variation.
+* Variables are given between square brackets ('[' and ']', see for example '[recipe]'); they will be replaced by the active value of the variable in the conversation. 
 
-
-
-
-
-   
-
-
-That's it: your agent should now be able to cope with the most basic conversational patterns of switching to another recipe. Adding such a pattern might be quite laborious, but it is a worthwhile investment: once the pattern is added and is working properly, it will cope with each recipe and might even be used in another instructional context. 
-
-
-
-
-
-
+So, for the 'ParaphraseRequest' move we could add a new entry into this file with the key 'Paraphrase request' and within this entry enter a key 'regular' with list storing a number of ways in which it is said:
+```
+'Paraphrase request' : {
+  'regular': 
+    [
+      'Okee, dus je wilt de [recipe] laten voor wat het is en in plaats daarvan beginnen met een nieuw recept?',
+      'Begrijp ik goed dat je liever over een ander recept hoort?
+    ]
+}
  
+Do the same thing for the other move, and make sure that the utterances are consistent in terms of communication style of the agent. This is where the design part of constructing an agent really comes forward. 
+
+### 4) Composing the agent response
+
+After having composed fitting agent responses, the last step is to properly link the moves with these responses. This is done in the NLG class (file 'core/natural_language_generator.py'). Separate functions can be made for linking moves to utterances. You can add a function 'grant_recipe_switch' and 'paraphrase_request' to integrate the two new moves. The functions will simply point to the right location in the response file, and add the selected utterance to the complete response; so the following line suffices for the function to select the grant_recipe_switch utterance:
+```
+self.response.append(random.choice(self.responses['Grant recipe switch']['regular']))
+```
+The 'self.responses' object is the loaded json file that you edited in the previous part. Note that the utterance is randomly selected from the list. Not a very elaborate way to warrant variation, but we will leave that for later enhancements. 
+
+The only thing left to do is making sure that this function is called when the move is selected. This can be done in the initialization of the NLG class, by adding the function to the dict called 'move_responses'. The key is the lowercased name of the move. 
+
+When you incorporated a variable like '[recipe]' in the utterances, the function 'formulate_response' will replace this variable with the name of the recipe that is being instructed. After formulating the response, this function will return it to the dialog manager to be shared with the user, and then empties the response to wait for a new response to be formulated. 
+
+### 5) Testing the added functionality
+
+That's it: your agent should now be able to cope with the most basic conversational patterns of switching to another recipe. Adding such a pattern is quite laborious, but it is a worthwhile investment: once the pattern is added and is working properly, it will cope with each recipe and might even be used in another instructional context. For now, an important final step is to test whether these patterns are now enabled by the agent, by conversing with your agent in dialog flow. More information on testing new functionality can be found in the document 'debugging the agent' (to be added).  
