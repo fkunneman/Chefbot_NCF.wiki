@@ -105,7 +105,7 @@ After sketching the conversational patterns, we have a general image of the user
 * GRANT RECIPE SWITCH (AGENT)
 * PARAPHRASE REQUEST (AGENT)
 
-We have two user intents and two agent moves that need to be added to the system. Let's start with the user intents. These intents need to be implemented in Google Dialogflow. We will add two intents to the agent in Dialogflow, by training it with several examples. Make sure the examples reflect the diversity in which such intents might be uttered by the user. For more information on adding and training an intent in DialogFlow, check https://cloud.google.com/dialogflow/docs/intents-training-phrases.
+We have two user intents and two agent moves that need to be added to the system. Let's start with the user intents. These intents need to be implemented in Google Dialogflow. We will add two intents to the agent in Dialogflow, by training it with several examples. Name these intents in a way that makes sense and make sure the examples reflect the diversity in which such intents might be uttered by the user. Also, mark the recipe names in the examples that you give as entities, so that Google will store which recipe the user wants to switch to. For more information on adding and training an intent in DialogFlow, check https://cloud.google.com/dialogflow/docs/intents-training-phrases.
 
 Adding an agent move requires editing multiple locations:
 - The move set
@@ -122,7 +122,12 @@ We will start with the move set (currently part of the core/infostate_tracker.py
 * preconditions - the conditions according to which this move should be performed by the agent. The most basic precondition is that one of the possible prior moves has been conducted, but this may be appended with other conditions. For example, an agent may only explain the quantity of a recipe step, if it actually has knowledge of this quantity. 
 * effects - the effects that the move will have on the information state. Each move will always have the effect that 
 
-The set of move classes are stored in the 'core/standard_moves.py' script. 
+The set of move classes are stored in the 'core/standard_moves.py' file. Each move class inherits the properties of a more generic Move class, and is initialized with the first four components mentioned above (name, prior moves, context and suggestions). Start by copying any of the existing move classes in this file, and past at the bottom of the file. 
+
+We will start with composing the 'grant recipe switch' move. Use the same naming convention as for the other classes (e.g.: 'GrantRecipeSwitch'), and give the name in lowercasing in the __init__ function ('grant_recipe_switch'). The next field is a list with the possible prior moves. As we can see in our conversation patterns, we expect that the granting of a recipe switch could directly follow a user request to switch recipes, or a user confirmation that (s)he is certain about switching the recipe. Give the names of these intents, which you added in a former step of this example, as possible prior moves. We will leave the context and suggestions empty for now (empty lists).
+
+The next function to edit is 'preconditions_met', which should return True if the preconditions of this function are met and False otherwise. By default this function will check whether any of the given prior moves occured. In the case of the grant recipe switch move, we might want to add one additional precondition: the requested recipe should actually be known. We will add this as a preconditions. You might have noticed that this function  
+
 
 
 
