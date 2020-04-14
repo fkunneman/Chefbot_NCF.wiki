@@ -126,7 +126,18 @@ The set of move classes are stored in the 'core/standard_moves.py' file. Each mo
 
 We will start with composing the 'grant recipe switch' move. Use the same naming convention as for the other classes (e.g.: 'GrantRecipeSwitch'), and give the name in lowercasing in the __init__ function ('grant_recipe_switch'). The next field is a list with the possible prior moves. As we can see in our conversation patterns, we expect that the granting of a recipe switch could directly follow a user request to switch recipes, or a user confirmation that (s)he is certain about switching the recipe. Give the names of these intents, which you added in a former step of this example, as possible prior moves. We will leave the context and suggestions empty for now (empty lists).
 
-The next function to edit is 'preconditions_met', which should return True if the preconditions of this function are met and False otherwise. By default this function will check whether any of the given prior moves occured. In the case of the grant recipe switch move, we want to add one additional precondition: the requested recipe should actually be known. You might have noticed that the preconditions_met function comes with two arguments: 'infostate' and 'knowledge'. The 'infostate' argument holds the current information state, while the 'knowledge' argument contains all the recipes that the agent knows (e.g.: the contents of the 'example_data/agent_recipes.json' file).    
+The next function to edit is 'preconditions_met', which should return True if the preconditions of this function are met and False otherwise. By default this function will check whether any of the given prior moves occured. In the case of the grant recipe switch move, we want to add one additional precondition: the requested recipe should actually be known. You might have noticed that the preconditions_met function comes with two arguments: 'infostate' and 'knowledge'. The 'infostate' argument holds the current information state, while the 'knowledge' argument contains all the recipes that the agent knows (e.g.: the contents of the 'example_data/agent_recipes.json' file). This information could be used to check for preconditions that relate to the past or recent conversation (infostate) or to the know recipes (knowledge). In order to check whether the requested recipe is known, we can check infostate for the particular recipe that was requested, and knowledge for the availability of this recipe. 
+
+The ISU class in infostate_tracker.py has a function, called 'update', that takes care of updating the information state after each move. You are advised to check this function, or print the information state in your screen after each move, for finding the location of each information unit. In this case we are interested in the entities, which represent the recipe name. After each move they are appended to 'infostate['shared']['entities']'. Hence, we should collect the last entities in this list:
+```
+recipe_name = infostatep['shared']['entities'][-1][0]
+```
+We assume that the user has mentioned one entity in its utterance with the name of a recipe. We should match this to the known entities. As can be seen in the recipe file ('example_data/agent_recipes.json'), all recipe's are stored as keys to the key 'Recipe'. We can hence collect all recipe names in the following way:
+```
+recipe_names = list(knowledge['Recipe'].keys())
+```
+Now, a simple ```if recipe_name in recipe_names:``` will do. 
+
 
 
 
