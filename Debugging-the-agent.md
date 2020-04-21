@@ -8,4 +8,12 @@ An effective approach to debugging is printing at selected locations in the code
 [[/images/agent_output_2.png]]
 
 To give context to the images: 
-* the lines starting with a date and a GET post relate to a user utterance in DialogFlow, after which the application sends (its interpretation of) this utterance to Chefbot_NCF. The lines that are printed next are the moves that the agent knows. For each move it checks 
+* the lines starting with a date and a GET post relate to a user utterance in DialogFlow, after which the application sends (its interpretation of) this utterance to Chefbot_NCF. 
+* The lines that are printed next are the moves that the agent knows. For each move it checks whether its preconditions are met, and if so adds it to its moves to be applied. 
+* When a move complies, its effects are directly carried out. The move that is picked is given in the line starting with 'effects after'. The effects are printed in the form of the information state status. Here you can check for the conversation plan and past conversation at that point.
+* The agent keeps looking for moves until none are possible. In this case, a second move, 'instruct step', is found to be fitting the current situation. 
+* No further moves are found, and the selected moves are sent to the NLG component. In the final line, the agent prints these moves, along with the index of the recipe step. 
+
+This basic information may already be useful to debug the agent. In the next session we will consider some additional checks that can be done.
+
+   
