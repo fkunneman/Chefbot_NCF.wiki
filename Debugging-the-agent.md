@@ -24,4 +24,4 @@ In the following we will consider the scenario in which the agent gives the wron
 
 <img src="images/df_1.png" width="25%" height="25%" title="dialogflow 1"> <img src="images/df_2.png" width="50%" height="50%" title="dialogflow 2">
 
-* A second check is to see whether the right move is selected. This can be checked from the prints that are done to the terminal window by default (see [the section above](#Looking-inside-the-agent's-head)
+* A second check is to see whether the right move is selected. This can be checked from the prints that are done to the terminal window by default (see 
