@@ -16,4 +16,10 @@ To give context to the images:
 
 This basic information may already be useful to debug the agent. In the next session we will consider some additional checks that can be done.
 
-   
+## Checklist for debugging
+
+In the following we will consider the scenario in which the agent gives the wrong response or no response at all, which are the most common mistakes. A number of possible reasons for the error are given, along with ways to check for them:
+
+* A first option is to check whether DialogFlow has recognized the right intent or entity. This can be checked by clicking on the DIAGNOSTIC INFO button to the lower right of the dashboard screen (see image below). The field related to 'action' gives the intent and 'paramaters' gives the entities (see second picture). 
+![](/images/df_1.png =250x250)
+![](/images/df_2.png =250x250)
