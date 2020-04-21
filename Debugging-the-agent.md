@@ -4,7 +4,7 @@ Extending the agent requires being able to debug the agent. As conversation is a
 
 An effective approach to debugging is printing at selected locations in the code (see https://pythondebugging.com/articles/python-debugging-with-print-statements for more information on printing and other debugging techniques). In Chefbot_NFC, some basic print statements are already made, which are printed in the terminal window where the Django connection is running (smoothbot). You can check this terminal when having a short conversation with the bot on DialogFlow. The screen will then look something like this:
 
-<img src="/images/agent_output_1.png" width="256" height="256" title="Agent output 1">
+<img src="images/agent_output_1.png" width="256" height="256" title="Agent output 1">
 [[/images/agent_output_1.png]]{:height="50%" width="50%"}
 [[/images/agent_output_2.png =250x250]]
 
