@@ -23,8 +23,8 @@ In the following we will consider the scenario in which the agent gives the wron
 * A first option is to check whether DialogFlow has recognized the right intent or entity. This can be checked by clicking on the DIAGNOSTIC INFO button to the lower right of the dashboard screen (see image below). The field related to 'action' gives the intent and 'paramaters' gives the entities (see second picture). 
 <div class="row">
   <div class="column">
-    <img src="images/df_1.png" width="50%" height="50%" title="dialogflow 1">
-  </div>
+    <img src="images/df_1.png" width="40%" height="40%" title="dialogflow 1">
+ </div>
   <div class="column">
     <img src="images/df_2.png" width="50%" height="50%" title="dialogflow 2">
   </div>
