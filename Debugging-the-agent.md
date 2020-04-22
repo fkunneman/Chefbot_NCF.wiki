@@ -2,7 +2,9 @@
 
 Extending the agent requires being able to debug the agent. As conversation is a dynamic process and Chefbot_NCF consists of several components that come in play during a single agent turn in the conversation, debugging the agent is a not a trivial thing. This section therefore offers some standard procedures to infer why the agent does not respond in the way intended at a certain point. Before reading this, make sure to have read about the [basics](https://github.com/fkunneman/Chefbot_NCF/wiki) of the agent and how to [extend](https://github.com/fkunneman/Chefbot_NCF/wiki/Extending-the-basic-agent) it. 
 
-An effective approach to debugging is printing at selected locations in the code (see https://pythondebugging.com/articles/python-debugging-with-print-statements for more information on printing and other debugging techniques). In Chefbot_NFC, some basic print statements are already made, which are printed in the terminal window where the Django connection is running (smoothbot). You can check this terminal when having a short conversation with the bot on DialogFlow. The screen will then look something like this:
+An effective approach to debugging is printing at selected locations in the code (see https://pythondebugging.com/articles/python-debugging-with-print-statements for more information on printing and other debugging techniques). In Chefbot_NFC, some basic print statements are already made, which are printed in the terminal window where the Django connection is running (smoothbot). As a first practice with this way of debugging, have a short conversation with the bot on DialogFlow and check what you see in this terminal. 
+
+Your screen will look something like the following images:
 
 <img src="images/agent_output_1.png" width="70%" height="70%" title="Agent output 1">
 <img src="images/agent_output_2.png" width="70%" height="70%" title="Agent output 2">
