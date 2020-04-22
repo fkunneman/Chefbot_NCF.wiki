@@ -34,8 +34,11 @@ In the following we will consider the scenario in which the agent gives the wron
     * The preconditions of the move are too strict / too lax - this can be fixed directly by editing the preconditions and checking again.
     * The information state has not stored the intended information - this would require some further investigation of the agent through printing (see the next bullet point)
 
-* When the information state does not store the information as intended, the updates and status of the infostate should be printed. The updates are done whenever a user utterance is processed (first image below), the agent response is prepared (second image) and when the effects of an agent move are applied. The first two events are handled in the dialog_manager.py script, and we can simply print the information that is sent to the infostate_updater (see added print lines in the images).
+* When the information state does not store the information as intended, the updates and status of the infostate should be printed. The updates are done whenever a user utterance is processed (first image below), the effects of an agent move are applied (also first image) and when the agent response was prepared (second image). The updating is handled in the dialog_manager.py script, and we can simply print the information that is sent to the infostate_updater (see added print lines in the images), along with the status of the infostate before and after.
   <img src="images/update_infostate1.png" width="75%" height="75%" title="Printing infostate after updating user utterance">  
   <img src="images/update_infostate2.png" width="75%" height="75%" title="Printing infostate after updating agent utterance">
-  * Since you already checked whether the user utterance was processed correctly by dialogflow, chances are small that anything went wrong in updating the information state based on the user utterance (first image). 
-  * In case the agent response to be updated is not accurate (second image), this may be due to a mistake in the natural_language_generator, and may be fixed by following the fifth bullet point below.   
+  * When something went wrong in updating the information state with the user utterance, we can check and fix the information state update (next bullet point). 
+  * When something went wrong after selecting agent moves, we can check whether their effects are properly implemented (bullet point after the next)
+  * In case the agent response to be updated is not accurate (second image), this may be due to a mistake in the natural_language_generator, and may be fixed by following the sixth bullet point below.   
+
+* (in progress)
